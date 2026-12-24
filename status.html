@@ -183,7 +183,7 @@ background-size: cover;
 
 
 
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# These may need to change later &quot;,&quot;knitr::opts_chunk$set(echo = FALSE, message=FALSE, warning=FALSE)&quot;,&quot;library(ggiraph)&quot;,&quot;library(patchwork)&quot;,&quot;library(tidyverse)&quot;,&quot;library(neon4cast)&quot;,&quot;library(score4cast)&quot;,&quot;#library(vis4cast)&quot;,&quot;library(glue)&quot;,&quot;library(reactable)&quot;,&quot;library(httr)&quot;,&quot;remotes::install_github('kcuilla/reactablefmtr')&quot;,&quot;library(reactablefmtr)&quot;,&quot;score4cast::ignore_sigpipe()&quot;,&quot;## source function script &quot;,&quot;source(&quot;R/status_functions.R&quot;)&quot;]">
 <div class="cell-output cell-output-stdout">
 <pre><code>AsioHeaders (NA -&gt; 1.30.2-1) [CRAN]
 websocket   (NA -&gt; 1.4.4   ) [CRAN]
@@ -193,7 +193,7 @@ tippy       (NA -&gt; 0.1.0   ) [CRAN]</code></pre>
 </div>
 <div class="cell-output cell-output-stdout">
 <pre><code>── R CMD build ─────────────────────────────────────────────────────────────────
-* checking for file ‘/tmp/RtmpBbRAEg/remotes70315d21514/kcuilla-reactablefmtr-b271131/DESCRIPTION’ ... OK
+* checking for file ‘/tmp/Rtmpmw0OYA/remotes745254454b0/kcuilla-reactablefmtr-b271131/DESCRIPTION’ ... OK
 * preparing ‘reactablefmtr’:
 * checking DESCRIPTION meta-information ... OK
 * checking for LF line-endings in source and make files and shell scripts
@@ -203,7 +203,7 @@ tippy       (NA -&gt; 0.1.0   ) [CRAN]</code></pre>
 </div>
 <section id="workflow-status" class="level2">
 <h2 class="anchored" data-anchor-id="workflow-status">Workflow Status</h2>
-<div class="cell">
+<div class="cell" data-original.code="health_check_table()">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "lake-cann-glm"
 [1] "lake-submit-neon-forecasts"
@@ -215,7 +215,6 @@ tippy       (NA -&gt; 0.1.0   ) [CRAN]</code></pre>
 [1] "lake-alex-glm"
 [1] "lake-fcre-aed"
 [1] "lake-ccre-glm"
-[1] "lake-liro-glm"
 [1] "lake-sugg-glm"
 [1] "lake-prpo-glm"
 [1] "lake-barc-glm"
@@ -224,11 +223,12 @@ tippy       (NA -&gt; 0.1.0   ) [CRAN]</code></pre>
 [1] "noaa-stage3"
 [1] "lake-prla-glm"
 [1] "lake-bvre-glm"
+[1] "lake-liro-glm"
 [1] "generate-inflows"</code></pre>
 </div>
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-bd32ab3acb3d69460a67" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-bd32ab3acb3d69460a67">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"hc_names":["LAKE: CANN GLM","Lake: Submit NEON forecasts","Lake: BVR AED","Lake: SUNP GLM","Dashboard: Build","Lake: FEEA GLM","NOAA: Stage 1 & 2","Lake: ALEX GLM","Lake: FCRE AED","Lake: CCRE GLM","Lake: LIRO GLM","Lake: SUGG GLM","Lake: PRPO GLM","Lake: BARC GLM","Lake: CRAM GLM","Lake: TOOK GLM","NOAA: Stage3","Lake: PRLA GLM","Lake: BVRE GLM","Generate FCR Inflows"],"hc_status":["paused","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up"],"hc_latest":["2026-03-10 11:42:10","2026-12-23 00:44:57","2026-12-23 19:44:13","2026-12-23 18:36:48","2026-12-22 20:32:23","2026-12-23 17:47:33","2026-12-23 15:50:01","2026-12-23 18:10:54","2026-12-23 19:50:10","2026-12-23 18:55:07","2026-12-23 19:11:18","2026-12-23 16:12:38","2026-12-23 16:18:39","2026-12-23 16:33:39","2026-12-23 16:33:18","2026-12-23 16:34:14","2026-12-23 03:08:46","2026-12-23 16:12:02","2026-12-23 17:46:28","2026-12-23 17:09:44"]},"columns":[{"id":"hc_names","name":"Process Name","type":"character","align":"left"},{"id":"hc_status","name":"Status","type":"character","align":"left"},{"id":"hc_latest","name":"Updated (UTC)","type":"character","align":"left"}],"filterable":true,"defaultPageSize":10,"highlight":true,"dataKey":"48c6270e443ca8841de6b10acd441949"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-4c1fd4b56bd6774fbdfc" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-4c1fd4b56bd6774fbdfc">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"hc_names":["LAKE: CANN GLM","Lake: Submit NEON forecasts","Lake: BVR AED","Lake: SUNP GLM","Dashboard: Build","Lake: FEEA GLM","NOAA: Stage 1 & 2","Lake: ALEX GLM","Lake: FCRE AED","Lake: CCRE GLM","Lake: SUGG GLM","Lake: PRPO GLM","Lake: BARC GLM","Lake: CRAM GLM","Lake: TOOK GLM","NOAA: Stage3","Lake: PRLA GLM","Lake: BVRE GLM","Lake: LIRO GLM","Generate FCR Inflows"],"hc_status":["paused","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up","up"],"hc_latest":["2026-03-10 11:42:10","2026-12-24 00:19:56","2026-12-24 19:49:24","2026-12-24 18:13:43","2026-12-23 20:07:40","2026-12-24 17:38:14","2026-12-24 15:37:24","2026-12-24 18:00:22","2026-12-24 19:34:39","2026-12-24 18:31:46","2026-12-24 16:05:12","2026-12-24 16:10:11","2026-12-24 16:21:12","2026-12-24 16:20:36","2026-12-24 16:23:02","2026-12-24 03:07:33","2026-12-24 16:06:16","2026-12-24 17:35:14","2026-12-23 21:19:34","2026-12-24 17:09:15"]},"columns":[{"id":"hc_names","name":"Process Name","type":"character","align":"left"},{"id":"hc_status","name":"Status","type":"character","align":"left"},{"id":"hc_latest","name":"Updated (UTC)","type":"character","align":"left"}],"filterable":true,"defaultPageSize":10,"highlight":true,"dataKey":"b6f2c0ed95c13aeb08e1a870e1cbe09d"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 

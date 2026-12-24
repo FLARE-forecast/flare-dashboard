@@ -182,18 +182,18 @@ background-size: cover;
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true">Lake Feeagh</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>The most recent forecast is from 2026-12-22 19:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<p>The most recent forecast is from 2026-12-23 19:00:00 (Eastern U.S. time).</p>
+<div class="cell" data-original.code="[&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;feea&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c(1,20)) &quot;]">
 <div class="cell-output-display">
 <p><img src="feea_files/figure-html/feea-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;s3_feea <- arrow::s3_bucket(bucket = &quot;bio230121-bucket01/flare/forecasts/parquet/site_id=feea/model_id=glm_flare_v3&quot;, endpoint_override = &quot;amnh1.osn.mghpcc.org&quot;, anonymous = TRUE)&quot;,&quot;&quot;,&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_feea, unify_schemas = FALSE) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         #site_id %in% c(&quot;feea&quot;),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = c(1, 20), use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="feea_files/figure-html/feea-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Ice plot&quot;,&quot;ice_forecasts <- arrow::open_dataset(s3_feea, unify_schemas = TRUE) |> &quot;,&quot;  filter(variable == &quot;ice_thickness&quot;,&quot;,&quot;         #site_id %in% c(&quot;feea&quot;),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_ice(ice_forecasts)&quot;]">
 <div class="cell-output-display">
 <p><img src="feea_files/figure-html/feea-ice-1.png" class="img-fluid" width="672"></p>
 </div>

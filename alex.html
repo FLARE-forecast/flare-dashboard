@@ -182,14 +182,14 @@ background-size: cover;
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true">Lake Alexandrina</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false">Canning Weir Pool</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>The most recent forecast is from 2026-12-22 19:00:00 (Eastern U.S. time).</p>
+<p>The most recent forecast is from 2026-12-23 19:00:00 (Eastern U.S. time).</p>
 <p>Experimental forecast for the Lake Alexandrina, developed in collaboration between the Center for Ecosystem Forecasting at Virginia Tech and the Aquatic EcoDynamics Research Group at the University of Western Australia. The top figures show water temperature forecasts for 1 to 35 days into the future for 0.5 m and 5 m depth. The black line shows the median water temperature forecast, with the blue shared area encompassing the 90% predictive intervals. The bottom figure shows the percent chance of the waterbody mixing between 0.5 and 5 m, determined by a 0.1 g/cm3 density gradient.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;ALEX&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c(0.5,4)) &quot;]">
 <div class="cell-output-display">
 <p><img src="alex_files/figure-html/alex-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;s3_alex <- arrow::s3_bucket(bucket = &quot;bio230121-bucket01/flare/forecasts/parquet/site_id=ALEX/model_id=glm_flare_v3_crest&quot;, endpoint_override = &quot;amnh1.osn.mghpcc.org&quot;, anonymous = TRUE)&quot;,&quot;&quot;,&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_alex, unify_schemas = TRUE) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         #site_id %in% c(&quot;ALEX&quot;),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = c(0.5, 4), use_density = T, threshold = 0.1)&quot;]">
 <div class="cell-output-display">
 <p><img src="alex_files/figure-html/alex-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -198,17 +198,17 @@ background-size: cover;
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>The most recent forecast is from 2026-03-09 20:00:00 (Eastern U.S. time).</p>
 <p>Experimental forecast for the Canning Weir Pool, developed in collaboration between the Center for Ecosystem Forecasting at Virginia Tech and the Aquatic EcoDynamics Research Group at the University of Western Australia. The top figures show water temperature forecasts for 1 to 35 days into the future for 0.5 m and 3.5 m depth. The black line shows the median water temperature forecast, with the blue shared area encompassing the 90% predictive intervals. The bottom figure shows the percent chance of the waterbody mixing between 0.5 and 5 m, determined by a 0.1 g/cm3 density gradient.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;CANN&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c(0.5, 3.5)) &quot;]">
 <div class="cell-output-display">
 <p><img src="alex_files/figure-html/cann-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;if(nrow(temperature_forecast) != 0){&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = c(0.5, 5), use_density = T, threshold = 0.1)&quot;,&quot;} else{&quot;,&quot;  message('missing temperature forecast')&quot;,&quot;}&quot;]">
 <div class="cell-output-display">
 <p><img src="alex_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# depth plot&quot;,&quot;depth_scores <- arrow::open_dataset(s3_score) |>&quot;,&quot;  filter(variable == &quot;depth&quot;,&quot;,&quot;         site_id %in% c(&quot;CANN&quot;),&quot;,&quot;         reference_datetime == most_recent) |>&quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_depth(depth_scores) &quot;]">
 <div class="cell-output-display">
 <p><img src="alex_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid" width="672"></p>
 </div>

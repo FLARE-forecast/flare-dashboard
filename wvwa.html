@@ -183,54 +183,54 @@ background-size: cover;
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true">Falling Creek Reservoir</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false">Beaver Dam Reservoir</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false">Carvins Cove Reservoir</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>The most recent forecast is from 2026-12-21 19:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<p>The most recent forecast is from 2026-12-22 19:00:00 (Eastern U.S. time).</p>
+<div class="cell" data-original.code="[&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;fcre&quot;) #|> &quot;,&quot;  #rename(depth = depth_m)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c(1,8)) &quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/fcre-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;s3_fcre <- arrow::s3_bucket(bucket = &quot;bio230121-bucket01/flare/forecasts/parquet/site_id=fcre/model_id=glm_aed_flare_v3&quot;, endpoint_override = &quot;amnh1.osn.mghpcc.org&quot;, anonymous = TRUE)&quot;,&quot;&quot;,&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_fcre, unify_schemas = FALSE) |> &quot;,&quot;  filter(variable == &quot;Temp_C_mean&quot;,&quot;,&quot;         #site_id %in% c(&quot;fcre&quot;),&quot;,&quot;         #model_id %in% c('glm_flare_v1'),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = c(1, 8), use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/fcre-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Ice plot&quot;,&quot;ice_forecasts <- arrow::open_dataset(s3_fcre, unify_schemas = TRUE) |> &quot;,&quot;  filter(variable == &quot;ice_thickness&quot;,&quot;,&quot;         #site_id %in% c(&quot;fcre&quot;),&quot;,&quot;         #model_id %in% c('glm_flare_v1'),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_ice(ice_forecasts)&quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/fcre-ice-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p>The most recent forecast is from 2026-12-22 19:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<p>The most recent forecast is from 2026-12-23 19:00:00 (Eastern U.S. time).</p>
+<div class="cell" data-original.code="[&quot;&quot;,&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;bvre&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c(1,8))  &quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# chance of being mixed&quot;,&quot;s3_bvre <- arrow::s3_bucket(bucket = &quot;bio230121-bucket01/flare/forecasts/parquet/site_id=bvre/model_id=glm_flare_v3&quot;, endpoint_override = &quot;amnh1.osn.mghpcc.org&quot;, anonymous = TRUE)&quot;,&quot;&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_bvre) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         #site_id %in% c(&quot;bvre&quot;),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = c(1, 9), use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/bvre-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Ice plot&quot;,&quot;ice_forecasts <- arrow::open_dataset(s3_bvre) |> &quot;,&quot;  filter(variable == &quot;ice_thickness&quot;,&quot;,&quot;         #site_id %in% c(&quot;bvre&quot;),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_ice(ice_forecasts)&quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/bvre-ice-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<p>The most recent forecast is from 2026-12-22 19:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<p>The most recent forecast is from 2026-12-23 19:00:00 (Eastern U.S. time).</p>
+<div class="cell" data-original.code="[&quot;&quot;,&quot;df_insitu_scores_lake <- df_insitu_scores&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c(1,8))  &quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;s3_ccre <- arrow::s3_bucket(bucket = &quot;bio230121-bucket01/flare/forecasts/parquet/site_id=ccre/model_id=glm_flare_v3&quot;, endpoint_override = &quot;amnh1.osn.mghpcc.org&quot;, anonymous = TRUE)&quot;,&quot;&quot;,&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_ccre) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         #ite_id %in% c(&quot;ccre&quot;),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = c(1, 18), use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/ccre-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Ice plot&quot;,&quot;ice_forecasts <- arrow::open_dataset(s3_ccre) |> &quot;,&quot;  filter(variable == &quot;ice_thickness&quot;,&quot;,&quot;         #site_id %in% c(&quot;ccre&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         !is.na(prediction)) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_ice(ice_forecasts)&quot;]">
 <div class="cell-output-display">
 <p><img src="wvwa_files/figure-html/ccre-ice-1.png" class="img-fluid" width="672"></p>
 </div>

@@ -184,12 +184,12 @@ background-size: cover;
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p>The most recent forecast is from 2025-08-05 20:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;BARC&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c('0.5'))&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/barc-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;&quot;,&quot;most_recent <-  arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(site_id %in% c(&quot;BARC&quot;),&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  summarize(max = max(reference_datetime)) |> &quot;,&quot;  collect() |> &quot;,&quot;  pull()&quot;,&quot;&quot;,&quot;&quot;,&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         site_id %in% c(&quot;BARC&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = 'max/min', use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/barc-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -197,12 +197,12 @@ background-size: cover;
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>The most recent forecast is from 2025-08-25 20:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;## date of each team's most recent forecast&quot;,&quot;&quot;,&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;CRAM&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c('0.5'))&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/cram-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         site_id %in% c(&quot;CRAM&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = 'max/min', use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/cram-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -210,17 +210,17 @@ background-size: cover;
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p>The most recent forecast is from 2025-08-25 20:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;&quot;,&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;LIRO&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c('0.5'))&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/liro-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         site_id %in% c(&quot;LIRO&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = 'max/min', use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/liro-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Ice plot&quot;,&quot;ice_forecasts <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;ice_thickness&quot;,&quot;,&quot;         site_id %in% c(&quot;LIRO&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_ice(ice_forecasts)&quot;,&quot;#Percent chance indicates the proportion of ensemble members that predict ice at each forecast horizon. &quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/liro-ice-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -228,12 +228,12 @@ background-size: cover;
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <p>The most recent forecast is from 2025-08-25 20:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;PRLA&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c('0.5'))&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/prla-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         site_id %in% c(&quot;PRLA&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = 'max/min', use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/prla-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -241,12 +241,12 @@ background-size: cover;
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <p>The most recent forecast is from 2024-12-02 19:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;## date of each team's most recent forecast&quot;,&quot;&quot;,&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;PRPO&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c('0.5'))&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/prpo-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         site_id %in% c(&quot;PRPO&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = 'max/min', use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/prpo-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -254,12 +254,12 @@ background-size: cover;
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <p>The most recent forecast is from 2025-08-25 20:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;## date of each team's most recent forecast&quot;,&quot;&quot;,&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;SUGG&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c('0.5'))&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/sugg-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         site_id %in% c(&quot;SUGG&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = 'max/min', use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/sugg-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
@@ -267,17 +267,17 @@ background-size: cover;
 </div>
 <div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
 <p>The most recent forecast is from 2025-08-25 20:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;## date of each team's most recent forecast&quot;,&quot;&quot;,&quot;df_insitu_scores_lake <- df_insitu_scores |> &quot;,&quot;  filter(site_id == &quot;TOOK&quot;)&quot;,&quot;&quot;,&quot;plot_temp(df_insitu_scores_lake, depths = c('0.5'))&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/tool-temp-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# chance of being mixed&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         site_id %in% c(&quot;TOOK&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;&quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = 'max/min', use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/tool-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Ice plot&quot;,&quot;ice_forecasts <- arrow::open_dataset(s3_forecast) |> &quot;,&quot;  filter(variable == &quot;ice_thickness&quot;,&quot;,&quot;         site_id %in% c(&quot;TOOK&quot;),&quot;,&quot;         reference_datetime == most_recent,&quot;,&quot;         model_id == forecast_flare_model) |> &quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_ice(ice_forecasts)&quot;,&quot;&quot;,&quot;#Percent chance indicates the proportion of ensemble members that predict ice at each forecast horizon.&quot;]">
 <div class="cell-output-display">
 <p><img src="neon_files/figure-html/took-ice-1.png" class="img-fluid" width="672"></p>
 </div>

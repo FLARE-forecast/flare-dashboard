@@ -183,19 +183,19 @@ background-size: cover;
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true">Lake Sunapee</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>The most recent forecast is from 2026-12-22 19:00:00 (Eastern U.S. time).</p>
-<div class="cell">
+<p>The most recent forecast is from 2026-12-23 19:00:00 (Eastern U.S. time).</p>
+<div class="cell" data-original.code="[&quot;#, fig.width = 10, fig.height= 6&quot;,&quot;flareVis::plot_temp_single_panel(data = score_df, depths = depths, ylims = y_limits, site_name = site, obs_hist = obs_df)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="sunp_files/figure-html/sunp-temp-1.png" class="img-fluid" width="960"></p>
 </div>
 </div>
 <p>Points represent sensor observations of water temperature. Lines represents the mean prediction from the forecast ensembles, or the most likely outcome.The shaded areas represent the 90% confidence interval of the forecast, or the possible range of outcomes based on the forecast.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# chance of being mixed&quot;,&quot;s3_sunp <- arrow::s3_bucket(bucket = &quot;bio230121-bucket01/flare/forecasts/parquet/site_id=sunp/model_id=glm_flare_v3&quot;, endpoint_override = &quot;amnh1.osn.mghpcc.org&quot;, anonymous = TRUE)&quot;,&quot;&quot;,&quot;temperature_forecast <- arrow::open_dataset(s3_sunp, unify_schemas = TRUE) |> &quot;,&quot;  filter(variable == &quot;temperature&quot;,&quot;,&quot;         #site_id %in% c(&quot;sunp&quot;),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect() &quot;,&quot;plot_mixing(forecast_df = temperature_forecast, eval_depths = c(1, 10), use_density = T, threshold = 0.1)&quot;,&quot;&quot;]">
 <div class="cell-output-display">
 <p><img src="sunp_files/figure-html/sunp-mixing-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Ice plot&quot;,&quot;ice_forecasts <- arrow::open_dataset(s3_sunp, unify_schemas = TRUE) |> &quot;,&quot;  filter(variable == &quot;ice_thickness&quot;,&quot;,&quot;         #site_id %in% c(&quot;sunp&quot;),&quot;,&quot;         reference_datetime == most_recent) |> &quot;,&quot;  dplyr::collect()&quot;,&quot;&quot;,&quot;plot_ice(ice_forecasts)&quot;]">
 <div class="cell-output-display">
 <p><img src="sunp_files/figure-html/sunp-ice-1.png" class="img-fluid" width="672"></p>
 </div>
